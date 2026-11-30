@@ -390,6 +390,11 @@ table.map {
   animation-duration: 20s;
 }
 
+.map-stage.weather-running #map[data-season='autumn'] ~ .season-weather::before,
+.map-stage.weather-running #map[data-season='autumn'] ~ .season-weather::after {
+  animation-play-state: running;
+}
+
 #map[data-season='summer'] ~ .season-weather::before,
 #map[data-season='summer'] ~ .season-weather::after {
   display: none;
