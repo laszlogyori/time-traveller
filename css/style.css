@@ -318,13 +318,13 @@ table.map {
     radial-gradient(circle at 115px 85px, rgba(255, 255, 255, 0.65) 0 2px, transparent 3px),
     radial-gradient(circle at 75px 140px, rgba(255, 255, 255, 0.7) 0 3px, transparent 4px);
   background-size: 160px 160px;
-  animation: weather-snow 12s linear infinite;
+  animation: weather-snow 9s linear infinite;
 }
 
 #map[data-season='winter'] ~ .season-weather::after {
   opacity: 0.6;
   background-position: 70px 55px;
-  animation-duration: 18s;
+  animation-duration: 14s;
 }
 
 #map[data-season='spring'] ~ .season-weather::before,
@@ -647,11 +647,16 @@ table.map {
 
 .ground { background-color: var(--ground); }
 .rock { background-color: var(--rock); position: relative; }
-.water { background-color: var(--water); }
+.water {
+  background-color: var(--water);
+  position: relative;
+}
+
 .forest { background-color: var(--forest); position: relative; }
 
 .rock::after,
-.forest::after {
+.forest::after,
+.water::after {
   content: '';
   position: absolute;
   top: 0;
@@ -669,26 +674,46 @@ table.map {
   opacity: 0.5;
 }
 
+.water[data-round-top-left='true']::after {
+  border-top-left-radius: 15px;
+}
+
+.water[data-round-top-right='true']::after {
+  border-top-right-radius: 15px;
+}
+
+.water[data-round-bottom-left='true']::after {
+  border-bottom-left-radius: 15px;
+}
+
+.water[data-round-bottom-right='true']::after {
+  border-bottom-right-radius: 15px;
+}
+
 table.map[data-season='summer'] .ground { background-image: url('tiles/cell-summer-ground.png'); }
-table.map[data-season='summer'] .water { background-image: url('tiles/cell-summer-water.png'); }
+table.map[data-season='summer'] .water { background-image: url('tiles/cell-summer-ground.png'); }
+table.map[data-season='summer'] .water::after { background-image: url('tiles/cell-summer-water.png'); }
 table.map[data-season='summer'] .rock { background-image: url('tiles/cell-summer-ground.png'); }
 table.map[data-season='summer'] .rock::after { background-image: url('tiles/cell-summer-rock.png'); }
 table.map[data-season='summer'] .forest { background-image: url('tiles/cell-summer-ground.png'); }
 table.map[data-season='summer'] .forest::after { background-image: url('tiles/cell-summer-forest.png'); }
 table.map[data-season='winter'] .ground { background-image: url('tiles/cell-winter-ground.png'); }
-table.map[data-season='winter'] .water { background-image: url('tiles/cell-winter-water.png'); }
+table.map[data-season='winter'] .water { background-image: url('tiles/cell-winter-ground.png'); }
+table.map[data-season='winter'] .water::after { background-image: url('tiles/cell-winter-water.png'); }
 table.map[data-season='winter'] .rock { background-image: url('tiles/cell-winter-ground.png'); }
 table.map[data-season='winter'] .rock::after { background-image: url('tiles/cell-winter-rock.png'); }
 table.map[data-season='winter'] .forest { background-image: url('tiles/cell-winter-ground.png'); }
 table.map[data-season='winter'] .forest::after { background-image: url('tiles/cell-winter-forest.png'); }
 table.map[data-season='autumn'] .ground { background-image: url('tiles/cell-autumn-ground.png'); }
-table.map[data-season='autumn'] .water { background-image: url('tiles/cell-autumn-water.png'); }
+table.map[data-season='autumn'] .water { background-image: url('tiles/cell-autumn-ground.png'); }
+table.map[data-season='autumn'] .water::after { background-image: url('tiles/cell-autumn-water.png'); }
 table.map[data-season='autumn'] .rock { background-image: url('tiles/cell-autumn-ground.png'); }
 table.map[data-season='autumn'] .rock::after { background-image: url('tiles/cell-autumn-rock.png'); }
 table.map[data-season='autumn'] .forest { background-image: url('tiles/cell-autumn-ground.png'); }
 table.map[data-season='autumn'] .forest::after { background-image: url('tiles/cell-autumn-forest.png'); }
 table.map[data-season='spring'] .ground { background-image: url('tiles/cell-spring-ground.png'); }
-table.map[data-season='spring'] .water { background-image: url('tiles/cell-spring-water.png'); }
+table.map[data-season='spring'] .water { background-image: url('tiles/cell-spring-ground.png'); }
+table.map[data-season='spring'] .water::after { background-image: url('tiles/cell-spring-water.png'); }
 table.map[data-season='spring'] .rock { background-image: url('tiles/cell-spring-ground.png'); }
 table.map[data-season='spring'] .rock::after { background-image: url('tiles/cell-spring-rock.png'); }
 table.map[data-season='spring'] .forest { background-image: url('tiles/cell-spring-ground.png'); }

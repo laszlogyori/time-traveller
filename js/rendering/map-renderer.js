@@ -11,6 +11,27 @@ function renderMap(mapData) {
       cell.dataset.type = type;
       cell.dataset.row = row;
       cell.dataset.col = col;
+      if (type === window.GameConfig.TILE.WATER) {
+        const isWater = (neighborRow, neighborCol) => (
+          neighborRow >= 0
+          && neighborRow < mapData.length
+          && neighborCol >= 0
+          && neighborCol < mapData[neighborRow].length
+          && mapData[neighborRow][neighborCol] === window.GameConfig.TILE.WATER
+        );
+        if (row > 0 && col > 0
+          && !isWater(row - 1, col)
+          && !isWater(row, col - 1)) cell.dataset.roundTopLeft = 'true';
+        if (row > 0 && col + 1 < mapData[row].length
+          && !isWater(row - 1, col)
+          && !isWater(row, col + 1)) cell.dataset.roundTopRight = 'true';
+        if (row + 1 < mapData.length && col > 0
+          && !isWater(row + 1, col)
+          && !isWater(row, col - 1)) cell.dataset.roundBottomLeft = 'true';
+        if (row + 1 < mapData.length && col + 1 < mapData[row].length
+          && !isWater(row + 1, col)
+          && !isWater(row, col + 1)) cell.dataset.roundBottomRight = 'true';
+      }
       tableRow.appendChild(cell);
     }
     fragment.appendChild(tableRow);
