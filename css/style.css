@@ -301,6 +301,37 @@ table.map {
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
+  opacity: 1;
+}
+
+.map-stage:not(.weather-running) .season-weather {
+  opacity: 1;
+}
+
+.map-stage:not(.weather-running) .season-weather::before,
+.map-stage:not(.weather-running) .season-weather::after,
+.map-stage:not(.weather-running) .summer-rays,
+.map-stage.game-over .season-weather::before,
+.map-stage.game-over .season-weather::after,
+.map-stage.game-over .summer-rays,
+.map-stage.game-won .season-weather::before,
+.map-stage.game-won .season-weather::after,
+.map-stage.game-won .summer-rays,
+.map-stage.game-over .season-weather,
+.map-stage.game-won .season-weather {
+  animation-play-state: paused;
+}
+
+.map-stage.game-over .season-weather *,
+.map-stage.game-won .season-weather * {
+  animation-play-state: paused;
+}
+
+.map-stage.game-over .season-weather::before,
+.map-stage.game-over .season-weather::after,
+.map-stage.game-won .season-weather::before,
+.map-stage.game-won .season-weather::after {
+  animation-play-state: paused;
 }
 
 .season-weather::before,
@@ -361,22 +392,46 @@ table.map {
 
 #map[data-season='summer'] ~ .season-weather::before,
 #map[data-season='summer'] ~ .season-weather::after {
-  background:
-    repeating-linear-gradient(115deg,
-      transparent 0 120px,
-      rgba(255, 237, 161, 0.16) 165px,
-      rgba(255, 246, 190, 0.22) 200px,
-      transparent 250px 380px);
-  animation: weather-sunshine 8s linear infinite alternate;
+  display: none;
 }
 
-#map[data-season='summer'] ~ .season-weather::after {
-  background:
-    radial-gradient(ellipse at 20% 25%, rgba(255, 238, 164, 0.18), transparent 30%),
-    radial-gradient(ellipse at 75% 65%, rgba(255, 238, 164, 0.16), transparent 32%);
-  animation-duration: 12s;
-  animation-direction: alternate-reverse;
+.summer-rays {
+  display: none;
+  position: absolute;
+  top: 10px;
+  left: calc(100% - 10px);
+  width: 0;
+  height: 0;
+  animation: weather-sunshine 96s linear infinite;
 }
+
+#map[data-season='summer'] ~ .season-weather .summer-rays {
+  display: block;
+}
+
+.summer-rays i {
+  position: absolute;
+  left: -100px;
+  top: 0;
+  width: 200px;
+  height: 3000px;
+  background: linear-gradient(to bottom, rgba(255, 248, 190, 0.05), rgba(255, 248, 190, 0.05));
+  clip-path: polygon(49.75% 0, 50.25% 0, 100% 100%, 0 100%);
+  transform-origin: 100px 0;
+}
+
+.summer-rays i:nth-child(1) { transform: rotate(0deg); }
+.summer-rays i:nth-child(2) { transform: rotate(30deg); }
+.summer-rays i:nth-child(3) { transform: rotate(60deg); }
+.summer-rays i:nth-child(4) { transform: rotate(90deg); }
+.summer-rays i:nth-child(5) { transform: rotate(120deg); }
+.summer-rays i:nth-child(6) { transform: rotate(150deg); }
+.summer-rays i:nth-child(7) { transform: rotate(180deg); }
+.summer-rays i:nth-child(8) { transform: rotate(210deg); }
+.summer-rays i:nth-child(9) { transform: rotate(240deg); }
+.summer-rays i:nth-child(10) { transform: rotate(270deg); }
+.summer-rays i:nth-child(11) { transform: rotate(300deg); }
+.summer-rays i:nth-child(12) { transform: rotate(330deg); }
 
 @keyframes weather-snow {
   to { transform: translateY(160px); }
@@ -391,8 +446,8 @@ table.map {
 }
 
 @keyframes weather-sunshine {
-  from { transform: translateX(-160px); }
-  to { transform: translateX(160px); }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -400,6 +455,18 @@ table.map {
   #map[data-season] ~ .season-weather::after {
     animation: none;
   }
+}
+
+.map-stage.game-over #map[data-season] ~ .season-weather::before,
+.map-stage.game-over #map[data-season] ~ .season-weather::after,
+.map-stage.game-won #map[data-season] ~ .season-weather::before,
+.map-stage.game-won #map[data-season] ~ .season-weather::after {
+  animation: none !important;
+}
+
+.map-stage.game-over .summer-rays,
+.map-stage.game-won .summer-rays {
+  animation: none !important;
 }
 
 .start-panel {

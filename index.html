@@ -23,7 +23,12 @@
     <div class="map-wrap">
       <div class="map-stage">
         <table id="map" class="map" aria-label="Game map"></table>
-        <div class="season-weather" aria-hidden="true"></div>
+        <div class="season-weather" aria-hidden="true">
+          <div class="summer-rays">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
         <div id="player" class="player" aria-label="Player character"></div>
         <div id="spider-1" class="spider" aria-label="Spider character 1"></div>
         <div id="spider-2" class="spider" aria-label="Spider character 2"></div>
@@ -37,10 +42,6 @@
         </div>
       </div>
       <div id="start-panel" class="start-panel">
-        <button id="start-button" class="start-button" type="button">
-          <span aria-hidden="true">&#9654;</span>
-          <span>Start game</span>
-        </button>
         <div class="start-info">
           <strong class="story-heading">History</strong>
           <p class="story-text">Time is unraveling. Spiders have invaded the seasons, spreading through the forests and threatening the future. As the last time traveler, you must gather the lost coins scattered across time to restore the world. Shift the seasons, avoid the spiders, and bring every coin home.</p>
@@ -65,6 +66,10 @@
             <span class="energy-cost" aria-label="50 percent energy">50% <span aria-hidden="true">⚡</span></span>
           </div>
         </div>
+        <button id="start-button" class="start-button" type="button">
+          <span aria-hidden="true">&#9654;</span>
+          <span>Start game</span>
+        </button>
       </div>
     </div>
     <div class="game-hud">

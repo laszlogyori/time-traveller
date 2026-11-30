@@ -11,6 +11,7 @@ window.GameState = {
     document.getElementById('game-over-title').textContent = 'Game Over';
     document.getElementById('game-over-cause').textContent = cause;
     document.querySelector('.map-stage').classList.add('game-over');
+    document.querySelector('.map-stage').classList.remove('weather-running');
   },
   winGame() {
     if (this.isGameOver) return;
@@ -18,6 +19,7 @@ window.GameState = {
     document.getElementById('game-over-title').textContent = 'You won!';
     document.getElementById('game-over-cause').textContent = 'You have united time once more!';
     document.querySelector('.map-stage').classList.add('game-won');
+    document.querySelector('.map-stage').classList.remove('weather-running');
   }
 };
 
@@ -86,6 +88,7 @@ function initializeGame() {
   startButton.addEventListener('click', () => {
     if (window.GameState.isStarted) return;
     window.GameState.isStarted = true;
+    document.querySelector('.map-stage').classList.add('weather-running');
     document.getElementById('start-panel').classList.add('is-hidden');
     playerController.start();
     window.GameSpider.start();
@@ -136,6 +139,9 @@ function loadTexture(path) {
       failure.cause = error;
       finish(() => reject(failure));
     };
+    texture.src = window.__embeddedAssets && window.__embeddedAssets[path]
+      ? window.__embeddedAssets[path]
+      : path;
     texture.onload = () => {
       if (typeof texture.decode === 'function') {
         texture.decode()
@@ -146,7 +152,6 @@ function loadTexture(path) {
       }
     };
     texture.onerror = fail;
-    texture.src = path;
   });
 }
 
