@@ -295,6 +295,113 @@ table.map {
   transform-origin: top left;
 }
 
+.season-weather {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.season-weather::before,
+.season-weather::after {
+  content: '';
+  position: absolute;
+  inset: -200px;
+  pointer-events: none;
+}
+
+#map[data-season='winter'] ~ .season-weather::before,
+#map[data-season='winter'] ~ .season-weather::after {
+  background-image:
+    radial-gradient(circle at 30px 35px, rgba(255, 255, 255, 0.8) 0 3px, transparent 4px),
+    radial-gradient(circle at 115px 85px, rgba(255, 255, 255, 0.65) 0 2px, transparent 3px),
+    radial-gradient(circle at 75px 140px, rgba(255, 255, 255, 0.7) 0 3px, transparent 4px);
+  background-size: 160px 160px;
+  animation: weather-snow 12s linear infinite;
+}
+
+#map[data-season='winter'] ~ .season-weather::after {
+  opacity: 0.6;
+  background-position: 70px 55px;
+  animation-duration: 18s;
+}
+
+#map[data-season='spring'] ~ .season-weather::before,
+#map[data-season='spring'] ~ .season-weather::after {
+  background-image:
+    radial-gradient(ellipse 2px 14px at 30px 35px, rgba(210, 235, 255, 0.55) 0 70%, transparent 100%),
+    radial-gradient(ellipse 2px 12px at 115px 85px, rgba(210, 235, 255, 0.45) 0 70%, transparent 100%),
+    radial-gradient(ellipse 2px 16px at 75px 140px, rgba(210, 235, 255, 0.5) 0 70%, transparent 100%);
+  background-size: 160px 160px;
+  animation: weather-rain 1.8s linear infinite;
+}
+
+#map[data-season='spring'] ~ .season-weather::after {
+  opacity: 0.55;
+  background-position: 80px 60px;
+  animation-duration: 2.4s;
+}
+
+#map[data-season='autumn'] ~ .season-weather::before,
+#map[data-season='autumn'] ~ .season-weather::after {
+  background-image:
+    radial-gradient(ellipse 9px 5px at 35px 45px, rgba(224, 135, 47, 0.8) 0 70%, transparent 100%),
+    radial-gradient(ellipse 7px 4px at 140px 100px, rgba(181, 74, 34, 0.75) 0 70%, transparent 100%),
+    radial-gradient(ellipse 8px 4px at 90px 165px, rgba(239, 188, 65, 0.75) 0 70%, transparent 100%);
+  background-size: 192px 192px;
+  animation: weather-leaves 14s linear infinite;
+}
+
+#map[data-season='autumn'] ~ .season-weather::after {
+  opacity: 0.6;
+  background-position: 85px 65px;
+  animation-duration: 20s;
+}
+
+#map[data-season='summer'] ~ .season-weather::before,
+#map[data-season='summer'] ~ .season-weather::after {
+  background:
+    repeating-linear-gradient(115deg,
+      transparent 0 120px,
+      rgba(255, 237, 161, 0.16) 165px,
+      rgba(255, 246, 190, 0.22) 200px,
+      transparent 250px 380px);
+  animation: weather-sunshine 8s linear infinite alternate;
+}
+
+#map[data-season='summer'] ~ .season-weather::after {
+  background:
+    radial-gradient(ellipse at 20% 25%, rgba(255, 238, 164, 0.18), transparent 30%),
+    radial-gradient(ellipse at 75% 65%, rgba(255, 238, 164, 0.16), transparent 32%);
+  animation-duration: 12s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes weather-snow {
+  to { transform: translateY(160px); }
+}
+
+@keyframes weather-rain {
+  to { transform: translateY(160px); }
+}
+
+@keyframes weather-leaves {
+  to { transform: translateY(192px); }
+}
+
+@keyframes weather-sunshine {
+  from { transform: translateX(-160px); }
+  to { transform: translateX(160px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #map[data-season] ~ .season-weather::before,
+  #map[data-season] ~ .season-weather::after {
+    animation: none;
+  }
+}
+
 .start-panel {
   position: absolute;
   top: 50%;
@@ -362,6 +469,28 @@ table.map {
   font-weight: 700;
   text-align: center;
 }
+
+.movement-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 24px);
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  gap: 2px;
+}
+
+.start-info .movement-keys kbd {
+  box-sizing: border-box;
+  width: 24px;
+  height: 26px;
+  padding: 0;
+  line-height: 23px;
+}
+
+.key-up { grid-area: up; }
+.key-left { grid-area: left; }
+.key-down { grid-area: down; }
+.key-right { grid-area: right; }
 
 .start-info .story-heading,
 .start-info .controls {
