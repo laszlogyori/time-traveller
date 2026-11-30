@@ -455,6 +455,12 @@ table.map {
   to { transform: rotate(360deg); }
 }
 
+@supports not (animation-name: none) {
+  .season-weather {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #map[data-season] ~ .season-weather::before,
   #map[data-season] ~ .season-weather::after {
